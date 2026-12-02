@@ -1,0 +1,155 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import HouseMark from "./HouseMark.astro";
+import heroImg from "../assets/img/IMG_0566-scaled.jpg";
+import { LOTS, FREE, PHONE_HREF, PHONE_TEXT, PRICE_NOTE, lotName } from "../data/estate";
+---
+<Section id="hero" class="hero" rec="U-R01">
+  <div class="container hero__grid">
+    <h1 class="hero__title">Котеджне містечко <span class="hero__name">«На Узліссі»</span> <br class="hero__br" />в Іванковичах під Києвом</h1>
+    <div class="hero__offer">
+      <p class="hero__lead">
+        Закрите містечко на 12 домоволодінь біля лісу. Цегляні будинки 269–295 м² на ділянках від 16 до 19,6 сотки.
+        <span class="hero__price"><span class="hero__price-num">від 819 $*</span> <span class="hero__price-unit">за м²</span></span>
+        <small class="note hero__note">{PRICE_NOTE}</small>
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--ink hero__cta" href={PHONE_HREF} data-rec="U-R01">Зателефонувати</a>
+        <a class="hero__phone" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      </div>
+      <a class="link hero__to-houses" href="#houses">Будинки у продажу</a>
+    </div>
+  </div>
+
+  <div class="container registry" data-rec="U-R04">
+    <h2 class="visually-hidden">Реєстр домоволодінь</h2>
+    <ol class="registry__list">
+      {LOTS.map((l, i) => (
+        <li class="registry__item" style={`--i:${i}`}>
+          <a class:list={["registry__link", `is-${l.status}`]} href={`#lot-${l.n}`} data-lot={l.n} data-status={l.status}>
+            <span class="registry__num" aria-hidden="true">{l.n}</span>
+            <span class="visually-hidden">{lotName(l)}, </span>
+            <HouseMark status={l.status} size={28} class="registry__mark" />
+            <span class="registry__state">{l.status === "free" ? "вільно" : "продано"}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="registry__foot">
+      <a class="registry__sum link" href="#houses">Вільно {FREE.length} з {LOTS.length}</a>
+      <p class="registry__legend" aria-hidden="true">
+        <span><HouseMark status="free" size={14} /> вільно</span>
+        <span><HouseMark status="sold" size={14} /> продано</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="container hero__photo-wrap">
+    <Picture
+      src={heroImg}
+      formats={["avif", "webp"]}
+      widths={[480, 720, 960, 1320, 1920, 2560]}
+      sizes="(min-width: 1440px) 1320px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+      width={1320}
+      height={990}
+      alt="Вулиця містечка: асфальтована дорога з ліхтарем, ділянки з кам'яними бордюрами, за ними будинки і ліс"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero__photo"
+      data-rec="U-R10,U-R11"
+    />
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { padding-top: var(--s-7); padding-bottom: 0; }
+  .hero__grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+    align-items: start;
+  }
+  .hero__title {
+    grid-column: 1 / span 8; padding-top: var(--s-2);
+    font-size: var(--fs-h1); font-weight: 300; line-height: 1.05; letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .hero__name { white-space: nowrap; }
+  .hero__offer { grid-column: 9 / span 4; display: grid; gap: var(--s-3); justify-items: start; }
+  .hero__lead { max-width: 36ch; }
+  .hero__price { display: block; margin-top: var(--s-5); font-family: var(--font-display); line-height: 1; }
+  .hero__price-num { font-weight: 600; font-size: var(--fs-price); letter-spacing: -0.02em; }
+  .hero__price-unit { font-weight: 300; font-size: 1.375rem; }
+  .hero__note { display: block; margin-top: var(--s-2); }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-4); }
+  .hero__phone {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; white-space: nowrap;
+    text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center;
+  }
+  .hero__phone:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  /* Стрічка-реєстр */
+  .registry { margin-top: var(--s-6); }
+  .registry__list {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+    border-top: 1px solid var(--color-text);
+  }
+  /* Заповнення реєстру (ефект 1): знаки з'являються зліва направо */
+  .registry__item { animation: reg-in 320ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 40ms + 120ms); }
+  @keyframes reg-in { from { opacity: 0; transform: scale(0.92); } }
+  .registry__link {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2);
+    padding: var(--s-3) 0 var(--s-4); min-height: var(--tap);
+    text-decoration: none; color: var(--color-text);
+  }
+  .registry__num { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1; }
+  .registry__state { font-size: var(--fs-small); line-height: 1.2; color: var(--color-muted); }
+  .registry__link.is-sold .registry__num { color: var(--color-muted); }
+  .registry__link :global(.registry__mark) { transition: transform 120ms var(--ease-out); }
+  .registry__link:hover :global(.registry__mark) { transform: translateY(-3px); }
+  .registry__link:hover .registry__state { color: var(--color-text); }
+  .registry__foot { display: none; }
+
+  .hero__photo-wrap { line-height: 0; }
+  .hero__photo-wrap :global(img) {
+    width: 100%; height: clamp(140px, calc(100svh - 660px), 340px); object-fit: cover; object-position: 50% 72%;
+    border-radius: 0; background: var(--color-surface);
+  }
+
+  @media (min-width: 1024px) and (max-height: 820px) {
+    :global(.hero) { padding-top: var(--s-6); }
+    .registry { margin-top: var(--s-5); }
+  }
+  @media (max-width: 1099px) {
+    .registry__state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .registry__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); margin-top: var(--s-2); }
+    .registry__sum { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+    .registry__legend { display: flex; gap: var(--s-4); font-size: var(--fs-small); color: var(--color-muted); }
+    .registry__legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  }
+  @media (max-width: 1023px) {
+    .hero__title { grid-column: 1 / -1; }
+    .hero__offer { grid-column: 1 / span 8; margin-top: var(--s-6); }
+    .hero__br { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .registry__item { animation: none; }
+    .registry__link:hover :global(.registry__mark) { transform: none; }
+  }
+  @media (max-width: 767px) {
+    .registry__item { animation-delay: calc(var(--i) * 30ms + 120ms); }
+    :global(.hero) { padding-top: var(--s-6); }
+    .hero__offer { grid-column: 1 / -1; margin-top: var(--s-5); gap: var(--s-2); }
+    .hero__price { margin-top: var(--s-4); }
+    .hero__actions { width: 100%; margin-top: var(--s-3); }
+    .hero__cta { width: 100%; }
+    .hero__phone { display: none; }
+    .registry { margin-top: var(--s-6); }
+    .registry__list { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 0; column-gap: var(--s-2); }
+    .registry__item:nth-child(n + 7) { border-top: 1px solid var(--color-rule); }
+    .registry__foot { border-top: 1px solid var(--color-rule); }
+    .registry__link { padding: var(--s-3) 0; }
+    .hero__photo-wrap { margin-top: var(--s-3); }
+    .hero__photo-wrap :global(img) { height: auto; aspect-ratio: 1 / 1; object-position: 30% 70%; }
+  }
+</style>

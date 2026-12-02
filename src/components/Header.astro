@@ -1,0 +1,158 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logoMark from "../assets/img/logo-mark.png";
+import { PHONE_HREF, PHONE_TEXT, FUTURE_NOTE } from "../data/estate";
+
+const nav = [
+  { href: "#houses", label: "Будинки" },
+  { href: "#location", label: "Розташування" },
+  { href: "#construction", label: "Як збудовано" },
+  { href: "#trust", label: "Документи" },
+  { href: "#contact", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container header__bar">
+    <a class="brand" href="#top" aria-label="На Узліссі, на початок сторінки">
+      <Image src={logoMark} alt="" width={40} height={40} class="brand__mark" loading="eager" />
+      <span class="brand__name" aria-hidden="true">На Узліссі</span>
+    </a>
+
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul class="nav__list">
+        {nav.map((i) => <li><a class="nav__link" href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__end">
+      <a class="header__phone" href={PHONE_HREF} data-rec="U-R01">{PHONE_TEXT}</a>
+      <div class="lang" data-rec="U-R13">
+        <span class="lang__current" aria-current="true" title="Українська">УКР</span>
+        <FutureLink note={FUTURE_NOTE} class="lang__other"><span lang="ru">РУС</span></FutureLink>
+      </div>
+      <a class="header__icon-btn header__call" href={PHONE_HREF} data-rec="U-R01,U-R11">
+        <Icon name="phone" size={22} /><span class="visually-hidden">Зателефонувати</span>
+      </a>
+      <button class="header__icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-btn__open"><Icon name="menu" size={24} /></span>
+        <span class="menu-btn__close"><Icon name="close" size={24} /></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Меню розділів">
+      <ul class="mobile-menu__list">
+        {nav.map((i) => <li><a class="mobile-menu__link" href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--ink mobile-menu__call" href={PHONE_HREF} data-rec="U-R01">
+      <Icon name="phone" size={20} />Зателефонувати
+    </a>
+    <p class="mobile-menu__phone"><a class="link" href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+    <div class="lang lang--menu">
+      <span class="lang__current" aria-current="true" title="Українська">УКР</span>
+      <FutureLink note={FUTURE_NOTE} class="lang__other"><span lang="ru">РУС</span></FutureLink>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .header__bar { display: flex; align-items: center; gap: var(--s-6); height: var(--header-h); }
+  .brand { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap); text-decoration: none; flex: none; }
+  .brand :global(.brand__mark) { width: 40px; height: 40px; }
+  .brand__name { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1; letter-spacing: -0.01em; }
+
+  .nav { margin-inline: auto; }
+  .nav__list { display: flex; gap: var(--s-1); }
+  .nav__link {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-3);
+    font-size: var(--fs-small); text-decoration: none; color: var(--color-text);
+    background-image: linear-gradient(var(--color-text), var(--color-text));
+    background-size: 0 1px; background-repeat: no-repeat; background-position: var(--s-3) calc(100% - 10px);
+  }
+  .nav__link:hover { background-size: calc(100% - 2 * var(--s-3)) 1px; }
+
+  .header__end { display: flex; align-items: center; gap: var(--s-5); flex: none; }
+  .header__phone {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; text-decoration: none; white-space: nowrap;
+  }
+  .header__phone:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .lang { display: flex; align-items: center; font-size: var(--fs-small); }
+  .lang__current { padding-right: var(--s-3); border-right: 1px solid var(--color-rule); font-weight: 400; }
+  .lang :global(.lang__other) { padding-left: var(--s-3); }
+
+  .header__icon-btn {
+    display: none; align-items: center; justify-content: center;
+    width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--radius);
+    background: transparent; color: var(--color-text); cursor: pointer;
+  }
+  .header__call { background: var(--color-text); color: var(--color-accent); }
+  .menu-btn__close { display: none; }
+  .menu-btn[aria-expanded="true"] .menu-btn__open { display: none; }
+  .menu-btn[aria-expanded="true"] .menu-btn__close { display: inline-flex; }
+
+  .mobile-menu {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    display: flex; flex-direction: column; gap: var(--s-5);
+    padding: var(--s-5) var(--space) var(--s-7);
+    background: var(--color-bg); overflow-y: auto;
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__list { border-top: 1px solid var(--color-rule); }
+  .mobile-menu__link {
+    display: flex; align-items: center; min-height: 60px;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-display); font-weight: 300; font-size: 1.75rem; text-decoration: none;
+  }
+  .mobile-menu__call { width: 100%; }
+  .mobile-menu__phone { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+
+  @media (max-width: 1100px) {
+    .header__phone { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .nav, .header__end > .lang { display: none; }
+    .header__end { margin-left: auto; gap: var(--s-2); }
+    .header__icon-btn { display: inline-flex; }
+  }
+  @media (min-width: 1024px) {
+    .mobile-menu { display: none !important; }
+  }
+  /* Без JS кнопка меню не працює — ховаємо її, лишається дзвінок */
+  :global(html:not(.js)) .menu-btn { display: none; }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      btn.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) menu.querySelector<HTMLAnchorElement>("a")?.focus();
+      else if (restoreFocus) btn.focus();
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    menu.querySelectorAll<HTMLAnchorElement>("a[href^='#']").forEach((a) =>
+      a.addEventListener("click", () => setOpen(false, false)),
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) setOpen(false);
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => {
+      if (m.matches && !menu.hidden) setOpen(false, false);
+    });
+  }
+</script>

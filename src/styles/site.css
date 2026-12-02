@@ -1,0 +1,68 @@
+/* Спільні стилі сторінки «На Узліссі»: типографіка, кнопки, посилання, FutureLink, поля. Лише токени з tokens.css. */
+body { font-size: var(--fs-body); line-height: 1.6; font-synthesis: none; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.h2 { font-size: var(--fs-h2); font-weight: 300; line-height: 1.1; letter-spacing: -0.015em; }
+.h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+.lead { max-width: 60ch; }
+.note { font-size: var(--fs-small); line-height: 1.5; color: var(--color-muted); }
+.muted { color: var(--color-muted); }
+.figure { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-figure); line-height: 1; letter-spacing: -0.02em; }
+
+.section { padding-block: var(--section-gap); }
+.section__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+
+/* Темне поле (construction, contact) */
+.on-field { background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-accent); }
+.on-field .note, .on-field .muted { color: var(--color-on-field-muted); }
+
+/* Кнопки */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
+  min-height: 52px; padding: 0 var(--s-5); white-space: nowrap; border: 0; border-radius: var(--radius);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.2; text-decoration: none; text-align: center;
+  cursor: pointer; transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn--ink { background: var(--color-text); color: var(--color-accent); }
+.btn--ink:hover { background: var(--color-ink-hover); }
+.btn--accent { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--accent:hover { background: var(--color-accent-hover); }
+.btn--line { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+.btn--line:hover { background: var(--color-surface); }
+
+/* Текстові посилання */
+.link {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* FutureLink: спокійний неактивний стан з підказкою «Розділ у розробці» */
+.future-link {
+  min-height: var(--tap); color: var(--color-muted);
+  text-decoration: underline dotted 1px; text-underline-offset: 0.3em;
+}
+.future-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.future-link__note[aria-hidden="true"] { left: 0; transform: translateY(-4px); font-family: var(--font-body); font-size: 0.8125rem; text-decoration: none; padding: var(--s-2) var(--s-3); }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { transform: none; }
+.lang__other .future-link__note[aria-hidden="true"] { left: auto; right: 0; }
+.on-field .future-link { color: var(--color-on-field-muted); }
+.on-field .future-link__note[aria-hidden="true"] { background: var(--color-on-field); color: var(--color-text); }
+
+/* Неактивні елементи (FutureLink і disabled) */
+.btn:disabled, [aria-disabled="true"] { cursor: default; }
+.btn:disabled { opacity: 0.55; }
+
+/* Поверхні браузера */
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-surface); }
+
+/* Прибуття до рядка (ефект 3) */
+@keyframes arrive { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}

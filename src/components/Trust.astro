@@ -1,0 +1,52 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { PHONE_HREF, FUTURE_NOTE } from "../data/estate";
+
+// Лише перевірювані твердження (C-001, C-002). «Усі документи…» без переліку не показуємо — U-R12, рішення клієнта U-R06.
+const claims = [
+  "Закрита територія. В'їзд через КПП",
+  "Всього 12 домоволодінь",
+  "Ділянки від 16 до 19,6 сотки",
+];
+---
+<Section id="trust" class="section trust">
+  <div class="container trust__grid">
+    <h2 class="h2 trust__title" data-reveal>Територія і документи</h2>
+    <div class="trust__body">
+      <ul class="claims">
+        {claims.map((c, i) => (
+          <li class="claim" data-reveal style={`--reveal-delay:${60 * i}ms`}>
+            <span class="claim__mark" aria-hidden="true"></span>
+            <p class="claim__text">{c}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="trust__actions" data-reveal>
+        <a class="btn btn--ink" href={PHONE_HREF} data-rec="U-R01">Запитати про документи</a>
+        <FutureLink note={FUTURE_NOTE}>Документи</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .trust__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+  .trust__title { grid-column: 1 / span 4; }
+  .trust__body { grid-column: 5 / span 8; }
+  .claims { border-top: 1px solid var(--color-rule); }
+  .claim { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s-5); padding: var(--s-6) 0; border-bottom: 1px solid var(--color-rule); }
+  .claim__mark { display: block; width: 28px; height: 2px; margin-top: calc(var(--fs-h2) * 0.575 - 1px); background: var(--color-text); }
+  .claim__text { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.015em; max-width: 28ch; }
+  .trust__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-6); }
+  @media (max-width: 1023px) {
+    .trust__title, .trust__body { grid-column: 1 / -1; }
+    .trust__title { margin-bottom: var(--s-5); }
+  }
+  @media (max-width: 767px) {
+    .claim { gap: var(--s-4); padding: var(--s-5) 0; }
+    .claim__text { font-size: 1.5rem; }
+    .claim__mark { width: 20px; margin-top: calc(1.5rem * 0.575 - 1px); }
+    .trust__actions :global(.btn) { width: 100%; }
+  }
+</style>

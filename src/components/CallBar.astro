@@ -1,0 +1,37 @@
+---
+// Нижня панель дзвінка на телефоні: з'являється після першого екрана (ефект 5).
+import Icon from "./Icon.astro";
+import { PHONE_HREF } from "../data/estate";
+---
+<div class="callbar" data-rec="U-R01">
+  <a class="btn btn--ink callbar__call" href={PHONE_HREF}><Icon name="phone" size={20} />Зателефонувати</a>
+  <a class="btn btn--line callbar__houses" href="#houses">Будинки</a>
+</div>
+
+<style>
+  .callbar { display: none; }
+  @media (max-width: 767px) {
+    .callbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s-2);
+      padding: var(--s-2) var(--space) calc(var(--s-2) + env(safe-area-inset-bottom));
+      background: var(--color-bg); border-top: 1px solid var(--color-rule);
+      transition: transform 220ms var(--ease-out);
+    }
+    .callbar .btn { padding: 0 var(--s-3); }
+    :global(.js) .callbar:not(.is-shown) { transform: translateY(110%); }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".callbar");
+  const hero = document.querySelector<HTMLElement>(".hero__cta");
+  if (bar && hero && "IntersectionObserver" in window) {
+    const set = (shown: boolean) => {
+      bar.classList.toggle("is-shown", shown);
+      if (shown) bar.removeAttribute("inert"); else bar.setAttribute("inert", "");
+    };
+    set(false);
+    new IntersectionObserver(([e]) => set(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe(hero);
+  } else if (bar) bar.classList.add("is-shown");
+</script>

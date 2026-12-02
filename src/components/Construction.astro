@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import p1 from "../assets/img/1.jpg";
+import p2 from "../assets/img/2.jpg";
+import p10 from "../assets/img/10.jpg";
+import p11 from "../assets/img/11.jpg";
+import p12 from "../assets/img/12.jpg";
+import p3 from "../assets/img/3.jpg";
+import p4 from "../assets/img/4.jpg";
+import p5 from "../assets/img/5.jpg";
+import p6 from "../assets/img/6.jpg";
+import { PHONE_HREF, PHONE_TEXT } from "../data/estate";
+
+const facts = [
+  { fig: "30 кВт", text: "Електрика на кожен будинок" },
+  { fig: "120 м", text: "Артезіанська свердловина сеноманського горизонту, питна вода з крана" },
+  { fig: "Газ", text: "Лінія середнього тиску на кожній ділянці, власна лінія низького тиску в кожному будинку" },
+];
+const photos = [
+  { src: p1, cap: "Утеплювач у цегляній кладці стіни" },
+  { src: p2, cap: "Шар утеплювача між рядами цегли" },
+  { src: p10, cap: "Будинок під час зведення: кладка і крокви" },
+  { src: p11, cap: "Монтаж каркаса даху" },
+  { src: p12, cap: "Кам'яна кладка" },
+  { src: p4, cap: "Гараж із секційними воротами" },
+  { src: p3, cap: "Перший поверх перед чистовим оздобленням" },
+  { src: p5, cap: "Мансардна кімната перед чистовим оздобленням" },
+  { src: p6, cap: "Кімната з великими вікнами перед чистовим оздобленням" },
+];
+---
+<Section id="construction" class="section on-field construction">
+  <div class="container">
+    <div class="construction__head">
+      <h2 class="h2" data-reveal>Як збудовано</h2>
+      <p class="lead construction__lead" data-reveal style="--reveal-delay:60ms">
+        Цегляні стіни з шаром утеплювача. Комунікації з запасом: електрика, вода і газ.
+      </p>
+    </div>
+
+    <ul class="facts">
+      {facts.map((f, i) => (
+        <li class="fact" data-reveal style={`--reveal-delay:${60 * (i + 1)}ms`}>
+          <p class="figure fact__fig">{f.fig}</p>
+          <p class="fact__text">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="gallery" data-reveal>
+      <div class="gallery__bar">
+        <p class="gallery__title">Фото будівництва та інтер'єрів без оздоблення</p>
+        <div class="gallery__nav">
+          <button type="button" class="gallery__btn" data-dir="-1" aria-controls="gallery-track"><Icon name="back" size={22} /><span class="visually-hidden">Попередні фото</span></button>
+          <button type="button" class="gallery__btn" data-dir="1" aria-controls="gallery-track"><Icon name="next" size={22} /><span class="visually-hidden">Наступні фото</span></button>
+        </div>
+      </div>
+      <ul class="gallery__track" id="gallery-track" tabindex="0" aria-label="Фото будівництва, прокрутка вбік">
+        {photos.map((p) => (
+          <li class="gallery__item">
+            <figure>
+              <Image src={p.src} alt={p.cap} widths={[320, 600]} sizes="(min-width: 768px) 320px, 260px" width={600} height={400} loading="lazy" decoding="async" format="webp" class="gallery__img" data-rec="U-R10,U-R11" />
+              <figcaption class="note">{p.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="construction__ask" data-reveal>
+      <span class="muted">Питання про матеріали і комунікації</span>
+      <a class="link construction__phone" href={PHONE_HREF} data-rec="U-R01">{PHONE_TEXT}</a>
+    </p>
+  </div>
+</Section>
+
+<style>
+  .construction__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; margin-bottom: var(--s-8); }
+  .construction__head .h2 { grid-column: 1 / span 5; }
+  .construction__lead { grid-column: 7 / span 6; color: var(--color-on-field-muted); }
+
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .fact { border-top: 1px solid var(--color-on-field-muted); padding-top: var(--s-5); }
+  .fact__fig { color: var(--color-on-field); }
+  .fact__text { margin-top: var(--s-4); max-width: 30ch; color: var(--color-on-field-muted); }
+
+  .gallery { margin-top: var(--s-8); }
+  .gallery__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); }
+  .gallery__title { color: var(--color-on-field-muted); }
+  .gallery__nav { display: none; gap: var(--s-2); }
+  :global(.js) .gallery__nav { display: flex; }
+  .gallery__btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+    border: 1px solid var(--color-on-field-muted); border-radius: var(--radius); background: transparent; color: var(--color-on-field);
+    cursor: pointer; transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .gallery__btn:hover { background: var(--color-on-field); color: var(--color-field); }
+  .gallery__btn:active { transform: translateY(1px); }
+  .gallery__btn:disabled { opacity: 0.4; cursor: default; }
+  .gallery__btn:disabled:hover { background: transparent; color: var(--color-on-field); }
+  .gallery__track {
+    display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding-bottom: var(--s-4); scrollbar-color: var(--color-on-field-muted) transparent;
+  }
+  .gallery__item { flex: 0 0 320px; scroll-snap-align: start; }
+  .gallery__item figure { margin: 0; }
+  .gallery :global(.gallery__img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .gallery figcaption { margin-top: var(--s-2); }
+
+  .construction__ask { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); }
+  .construction__phone { white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; }
+
+  @media (max-width: 1023px) {
+    .construction__head .h2, .construction__lead { grid-column: 1 / -1; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  }
+  @media (max-width: 767px) {
+    .construction__head { margin-bottom: var(--s-6); }
+    .gallery { margin-top: var(--s-7); }
+    .gallery__title { font-size: var(--fs-small); }
+    .gallery__item { flex-basis: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gallery__btn:active { transform: none; } }
+</style>
+
+<script>
+  const track = document.getElementById("gallery-track");
+  const btns = document.querySelectorAll<HTMLButtonElement>(".gallery__btn");
+  if (track && btns.length) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const step = (track.querySelector<HTMLElement>(".gallery__item")?.offsetWidth || 320) + 24;
+      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? "auto" : "smooth" });
+    }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

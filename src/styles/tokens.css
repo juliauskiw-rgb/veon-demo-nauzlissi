@@ -1,0 +1,60 @@
+/* Hallmark · shape: registry-index · genre: editorial · theme: custom · job: buy · idea: "Дванадцять, і не більше: головна як реєстр 12 домоволодінь біля лісу" · vibe: "точний, спокійний, заміський, чесні цифри"
+ * paper: #EEF1EC · accent: #FFE900 · display: Geologica · body: Golos Text · hero: H1 і ціна над стрічкою-реєстром 12 знаків на панорамі узлісся · nav: якорі + номер цифрами · footer: compact light band · imagery: client photos · signature: стрічка-реєстр із 12 знаків-будиночків (вільно / продано)
+ * axes: light/geometric-sans/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (фото клієнта 600–900 px), лише малим форматом, великі формати тільки IMG_0566 і DSC_6459 */
+/* Hallmark · answered F4 · .btn--ink лише на світлому тлі, .btn--accent лише на полі #1E3328 (construction, contact) · concept.md §5 «Кнопка головна»: один рецепт головної кнопки на поверхню, на кожному екрані одна головна дія */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): filled from design/concept.md. */
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Колір */
+  --color-bg: #EEF1EC;            /* березова кора */
+  --color-surface: #E2E7E0;       /* колодязь: рядки доступних будинків, футер */
+  --color-text: #171714;          /* чорний птах логотипа */
+  --color-muted: #4C5850;
+  --color-field: #1E3328;         /* соснова глиця */
+  --color-on-field: #EEF1EC;
+  --color-on-field-muted: #B5C2B9;
+  --color-accent: #FFE900;        /* жовтий будиночок логотипа */
+  --color-accent-ink: #171714;    /* текст на жовтому, 14.5:1 */
+  --color-sold: #7E8A82;          /* лише графіка */
+  --color-highlight: #FFF7B8;     /* прибуття до рядка */
+  --color-rule: #C9D1C8;
+  --color-ink-hover: #2A2E27;
+  --color-accent-hover: #FFF27A;
+  --color-focus: #171714;         /* кільце фокусу на світлому; на полі — #FFE900 (decisions.md) */
+
+  /* Шрифти */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+
+  /* Шкала 390 → 1440 */
+  --fs-figure: clamp(3.5rem, 2.571rem + 3.81vw, 6rem);
+  --fs-phone: clamp(2.25rem, 1.11rem + 4.571vw, 5.5rem);
+  --fs-h1: clamp(2.125rem, 1.429rem + 2.857vw, 4rem);
+  --fs-price: clamp(2rem, 1.768rem + 0.952vw, 2.5rem);
+  --fs-h2: clamp(1.875rem, 1.55rem + 1.333vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);
+  --fs-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
+  --fs-small: 0.9375rem;
+
+  /* Відступи 4/8 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --section-gap: clamp(96px, 78px + 4.571vw, 144px);
+  --gap: clamp(16px, 13px + 0.762vw, 24px);
+
+  /* Сітка */
+  --space: clamp(1.25rem, 0.321rem + 3.81vw, 3.75rem);
+  --container: 1320px;
+  --header-h: 72px;
+  --radius: 2px;
+  --tap: 44px;
+
+  /* Рух */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --reveal-shift: 8px;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 56px; --reveal-shift: 4px; }
+}

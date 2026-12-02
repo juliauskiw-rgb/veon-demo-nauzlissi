@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/img/logo.png";
+import { PHONE_HREF, PHONE_TEXT, INSTAGRAM, FACEBOOK, FUTURE_NOTE } from "../data/estate";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-rec="U-R12">
+  <div class="container footer__grid">
+    <a class="footer__logo" href="#top" aria-label="На Узліссі, на початок сторінки">
+      <Image src={logo} alt="" width={96} height={96} loading="lazy" />
+    </a>
+    <div class="footer__col footer__col--contact">
+      <a class="footer__phone" href={PHONE_HREF}>{PHONE_TEXT}</a>
+      <p class="note">с. Іванковичі, вул. Зоряна</p>
+    </div>
+    <ul class="footer__col footer__links">
+      <li><a class="link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} />Instagram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      <li><a class="link" href={FACEBOOK} target="_blank" rel="noopener noreferrer"><Icon name="facebook" size={18} />Facebook<span class="visually-hidden"> (нова вкладка)</span></a></li>
+    </ul>
+    <ul class="footer__col footer__links">
+      <li><FutureLink note={FUTURE_NOTE}>Документи</FutureLink></li>
+      <li><FutureLink note={FUTURE_NOTE}>Політика конфіденційності</FutureLink></li>
+    </ul>
+    <p class="footer__copy note">© {year} Котеджне містечко «На Узліссі»</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-surface); padding-block: var(--s-7) var(--s-6); font-size: var(--fs-small); }
+  .footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  .footer__logo { grid-column: 1 / span 2; display: inline-block; width: 96px; }
+  .footer__col { grid-column: span 3; display: grid; gap: var(--s-1); justify-items: start; }
+  .footer__col--contact { grid-column: 4 / span 3; }
+  .footer__phone { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+  .footer__phone:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .footer__copy { grid-column: 1 / -1; margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--color-rule); }
+  @media (max-width: 1023px) {
+    .footer__logo { grid-column: 1 / -1; }
+    .footer__col, .footer__col--contact { grid-column: span 4; }
+  }
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--s-6) + 76px); }
+    .footer__col, .footer__col--contact { grid-column: 1 / -1; }
+  }
+</style>

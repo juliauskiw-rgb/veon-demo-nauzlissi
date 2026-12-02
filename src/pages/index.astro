@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/fonts.css";
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Houses from "../components/Houses.astro";
+import Location from "../components/Location.astro";
+import Construction from "../components/Construction.astro";
+import Trust from "../components/Trust.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import geologica300 from "@fontsource/geologica/files/geologica-cyrillic-300-normal.woff2?url";
+
+const title = "Котеджне містечко «На Узліссі» — будинки в Іванковичах";
+const description =
+  "Готові цегляні котеджі 269–295 м² на ділянках 16–19,6 сотки у закритому містечку на 12 домоволодінь біля лісу. Іванковичі, Обухівський район.";
+---
+<Base lang="uk" title={title} description={description}>
+  <link slot="head" rel="icon" type="image/png" href="/favicon.png" />
+  <link slot="head" rel="preload" href={geologica300} as="font" type="font/woff2" crossorigin />
+  <Header slot="header" />
+  <Hero />
+  <Houses />
+  <Location />
+  <Construction />
+  <Trust />
+  <Contact />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

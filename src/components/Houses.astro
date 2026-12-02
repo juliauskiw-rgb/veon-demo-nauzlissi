@@ -1,0 +1,229 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import HouseMark from "./HouseMark.astro";
+import FutureLink from "./FutureLink.astro";
+import f33 from "../assets/img/33.jpg";
+import f34 from "../assets/img/34.jpg";
+import f38 from "../assets/img/38.jpg";
+import f39 from "../assets/img/39.jpg";
+import f40 from "../assets/img/40.jpg";
+import fL from "../assets/img/Facade_l.png";
+import street from "../assets/img/IMG_0566-scaled.jpg";
+import { FREE, SOLD, PHONE_HREF, PRICE_NOTE, PRICE_ASK, FUTURE_NOTE, lotName } from "../data/estate";
+
+// Пари фото ↔ об'єкт підтверджено карткою «Оберіть свій дім» старого сайту
+// (audit/screens/home-mobile-s04…s08.png; порядок файлів — audit/notes/site-images.txt). Без пари — без мініатюри.
+const photos: Record<number, { src: ImageMetadata; alt: string; pos?: string }> = {
+  1: { src: street, alt: "Ділянка №1: вулиця містечка з ліхтарем і ділянками за кам'яними бордюрами", pos: "50% 72%" },
+  3: { src: fL, alt: "Будинок №3: білий двоповерховий будинок із темним дахом і гаражем на два авто" },
+  4: { src: f33, alt: "Будинок №4: світлий фасад, коричневий дах, гараж на два авто" },
+  5: { src: f34, alt: "Будинок №5: персиковий фасад і світлий дах за кам'яним бордюром ділянки" },
+  9: { src: f38, alt: "Будинок №9: червоний дах, мансардні вікна, гараж на два авто" },
+  10: { src: f39, alt: "Будинок №10: жовтий фасад, червоний дах і цегляний димар" },
+  11: { src: f40, alt: "Будинок №11: зелений дах і світло-зелений фасад, гараж на два авто" },
+};
+const firstPriced = FREE.find((l) => l.price)?.n;
+---
+<Section id="houses" class="section houses" rec="U-R04">
+  <div class="container">
+    <div class="houses__head">
+      <h2 class="h2" data-reveal>Будинки у продажу</h2>
+      <div class="houses__toggle" role="group" aria-label="Статус об'єктів" data-reveal style="--reveal-delay:60ms">
+        <button type="button" class="seg" aria-pressed="true" data-show="free" aria-controls="lots-free">У продажу ({FREE.length})</button>
+        <button type="button" class="seg" aria-pressed="false" data-show="sold" aria-controls="lots-sold">Продано ({SOLD.length})</button>
+      </div>
+    </div>
+
+    <div class="lots" id="lots-free" data-panel="free" role="region" aria-label="У продажу">
+      <ul class="lots__list">
+        {FREE.map((l) => (
+          <li class="lot" id={`lot-${l.n}`}>
+            <div class="lot__head">
+              <h3 class="lot__name h3">
+                <HouseMark status="free" size={28} />
+                <span>{lotName(l)}</span>
+              </h3>
+              {l.stage && <p class="lot__stage note">{l.stage}</p>}
+              {photos[l.n] && (
+                <Image src={photos[l.n].src} alt={photos[l.n].alt} widths={[320, 480, 640]} sizes="(min-width: 1101px) 240px, (min-width: 768px) 45vw, calc(100vw - 72px)" width={480} height={320} loading="lazy" decoding="async" format="webp" class="lot__photo" style={photos[l.n].pos ? `object-position:${photos[l.n].pos}` : undefined} data-rec="U-R10,U-R11" />
+              )}
+            </div>
+            <dl class="lot__facts">
+              {l.kind === "plot" ? (
+                <div class="lot__fact lot__fact--wide">
+                  <dt>Призначення</dt>
+                  <dd>Ділянка {l.plotNote}</dd>
+                </div>
+              ) : (
+                <>
+                  <div class="lot__fact"><dt>Корисна площа</dt><dd class="lot__num">{l.area} м²</dd></div>
+                  <div class="lot__fact"><dt>Гараж, балкони, тераси</dt><dd class="lot__num">{l.extra} м²</dd></div>
+                </>
+              )}
+              <div class="lot__fact"><dt>Ділянка</dt><dd class="lot__num">{l.plot} сот.</dd></div>
+              <div class="lot__fact lot__fact--price">
+                <dt>Ціна</dt>
+                {l.price ? (
+                  <dd>
+                    <span class="lot__price">{l.price} $*</span>
+                    {l.n === firstPriced && <small class="lot__note note">{PRICE_NOTE}</small>}
+                  </dd>
+                ) : (
+                  <dd class="lot__ask">{PRICE_ASK}</dd>
+                )}
+              </div>
+            </dl>
+            <div class="lot__actions">
+              <a class="btn btn--ink lot__call" href={PHONE_HREF} data-rec="U-R01">
+                Зателефонувати щодо №{l.n}
+              </a>
+              <FutureLink note={FUTURE_NOTE} class="lot__more">Детальніше<span class="visually-hidden"> про {lotName(l).toLowerCase()}</span></FutureLink>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lots lots--sold" id="lots-sold" data-panel="sold" role="region" aria-label="Продано">
+      <ul class="sold__list">
+        {SOLD.map((l) => (
+          <li class="sold" id={`lot-${l.n}`}>
+            <HouseMark status="sold" size={22} />
+            <span class="sold__name">{lotName(l)}</span>
+            <span class="sold__state">продано</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="houses__all"><FutureLink note={FUTURE_NOTE}>Усі будинки з плануваннями</FutureLink></p>
+  </div>
+</Section>
+
+<style>
+  .houses__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .houses__toggle { display: none; border: 1px solid var(--color-text); border-radius: var(--radius); }
+  :global(.js) .houses__toggle { display: inline-flex; }
+  .seg {
+    min-height: 48px; padding: 0 var(--s-5); border: 0; background: transparent; color: var(--color-text);
+    font-family: var(--font-body); font-size: var(--fs-small); white-space: nowrap; cursor: pointer;
+    transition: background-color 120ms var(--ease-out);
+  }
+  .seg:hover { background: var(--color-surface); }
+  .seg[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
+
+  .lot__head :global(.lot__photo) { width: 100%; max-width: 400px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-top: var(--s-2); background: var(--color-bg); }
+
+  .lots__list { display: grid; gap: var(--s-2); }
+  .lot {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 4.8fr) minmax(0, 2.1fr); align-items: start; gap: var(--gap);
+    padding: var(--s-5); background: var(--color-surface);
+  }
+  .lot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-highlight); opacity: 0; pointer-events: none; }
+  :global(.lot.is-arriving)::before, :global(.sold.is-arriving)::before { animation: arrive 900ms var(--ease-out) both; }
+  .lot__name { display: flex; align-items: center; gap: var(--s-3); white-space: nowrap; }
+  .lot__head { display: grid; gap: var(--s-2); }
+  .lot__facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.3fr); gap: var(--gap); margin: 0; }
+  .lot:hover, .lot:focus-within { z-index: 1; }
+  .lot__fact--wide { grid-column: span 2; }
+  .lot__fact dt { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.4; }
+  .lot__fact dd { margin: var(--s-1) 0 0; }
+  .lot__num { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+  .lot__price { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; white-space: nowrap; }
+  .lot__note { display: block; margin-top: var(--s-2); }
+  .lot__ask { font-weight: 400; }
+  .lot__stage { max-width: 22ch; padding-left: 40px; }
+  .lot__actions { display: grid; gap: var(--s-2); justify-items: stretch; }
+  .lot__call { font-size: var(--fs-small); white-space: nowrap; }
+  .lot__actions :global(.lot__more) { justify-self: start; font-size: var(--fs-small); }
+
+  .lots--sold { margin-top: var(--s-6); }
+  :global(.js) .lots--sold { margin-top: 0; }
+  .sold__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); border-top: 1px solid var(--color-rule); }
+  .sold { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--color-rule); }
+  .sold::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-highlight); opacity: 0; pointer-events: none; }
+  .sold__name { font-family: var(--font-display); font-weight: 600; }
+  .sold__state { margin-left: auto; font-size: var(--fs-small); color: var(--color-muted); }
+
+  .houses__all { margin-top: var(--s-6); }
+
+  /* Перемикання панелей (ефект 2) */
+  :global(.js) .lots.is-leaving { opacity: 0; transition: opacity 150ms var(--ease-out); }
+  :global(.js) .lots.is-entering { animation: panel-in 220ms var(--ease-out) both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(var(--reveal-shift)); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 1100px) {
+    .lot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .lot__facts { grid-column: 1 / -1; grid-row: 2; }
+    .lot__actions { grid-column: 2; grid-row: 1; justify-items: end; }
+    .lot__actions :global(.lot__more) { justify-self: end; }
+    .sold__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .houses__head { margin-bottom: var(--s-5); }
+    .houses__toggle { width: 100%; }
+    .seg { flex: 1; padding: 0 var(--s-3); }
+    .lot { grid-template-columns: minmax(0, 1fr); padding: var(--s-4); gap: var(--s-4); }
+    .lot__facts { grid-row: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+    .lot__fact--price { grid-column: 1 / -1; grid-row: 1; padding-bottom: var(--s-3); border-bottom: 1px solid var(--color-rule); }
+    .lot__fact--wide { grid-column: 1 / span 2; }
+    .lot__fact dt { font-size: 0.8125rem; }
+    .lot__num { font-size: 1.0625rem; }
+    .lot__actions { grid-column: auto; grid-row: auto; justify-items: stretch; }
+    .lot__actions :global(.lot__more) { justify-self: center; }
+    .sold__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.lot.is-arriving)::before, :global(.sold.is-arriving)::before { animation: none; }
+    :global(.js) .lots.is-entering { animation: none; }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".houses__toggle .seg");
+  const panels = document.querySelectorAll<HTMLElement>(".lots[data-panel]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(which: string, animate = true) {
+    const current = [...panels].find((p) => !p.hidden);
+    const next = [...panels].find((p) => p.dataset.panel === which);
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === which)));
+    if (!next || current === next) return;
+    const swap = () => {
+      panels.forEach((p) => { p.hidden = p !== next; p.classList.remove("is-leaving"); });
+      if (animate && !reduce) {
+        next.classList.remove("is-entering"); void next.offsetWidth; next.classList.add("is-entering");
+      }
+    };
+    if (current && animate && !reduce) { current.classList.add("is-leaving"); setTimeout(swap, 150); }
+    else swap();
+  }
+  if (buttons.length) {
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== "free"));
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.show || "free")));
+  }
+
+  // Прибуття до рядка (ефект 3): після переходу зі знака реєстру рядок коротко підсвічується.
+  function arrive(id: string) {
+    const row = document.getElementById(id);
+    if (!row || !row.matches(".lot, .sold")) return;
+    const panel = row.closest<HTMLElement>(".lots[data-panel]");
+    if (panel?.hidden) show(panel.dataset.panel || "free", false);
+    requestAnimationFrame(() => {
+      row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (reduce) return;
+      row.classList.remove("is-arriving"); void row.offsetWidth; row.classList.add("is-arriving");
+    });
+  }
+  document.querySelectorAll<HTMLAnchorElement>("a[href^='#lot-']").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = a.getAttribute("href")!.slice(1);
+      history.pushState(null, "", `#${id}`);
+      arrive(id);
+    }),
+  );
+  if (location.hash.startsWith("#lot-")) arrive(location.hash.slice(1));
+</script>
